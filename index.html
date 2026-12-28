@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <!-- Configuração de caracteres e adaptação para dispositivos móveis -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Descrição da aplicação para mecanismos de busca -->
+  <meta name="description" content="EducaFinanças: organize suas receitas e despesas e acompanhe sua vida financeira.">
+  <!-- Título exibido na aba do navegador -->
+  <title>EducaFinanças | Controle financeiro pessoal</title>
+  <!-- Importação do arquivo de estilização -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Cabeçalho principal da aplicação -->
+  <header class="topbar">
+    <!-- Identidade visual e link para o início da página -->
+    <a class="brand" href="#" aria-label="EducaFinanças - início">
+      <span class="brand-mark">E</span>
+      <span>Educa<span class="brand-light">Finanças</span></span>
+    </a>
+    <span class="topbar-note">
+      Organize hoje. Planeje melhor amanhã.
+    </span>
+  </header>
+
+  <!-- Conteúdo principal da aplicação -->
+  <main class="container">
+    <!-- Seção de boas-vindas e apresentação do sistema -->
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">SEU CONTROLE FINANCEIRO</p>
+        <h1>Olá! Vamos cuidar do seu dinheiro?</h1>
+        <p class="muted">
+          Acompanhe suas movimentações e tenha mais clareza sobre suas finanças.
+        </p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">₍₊</div>
+    </section>
+
+    <!-- Painel de resumo financeiro -->
+    <!-- Os valores são atualizados dinamicamente pelo JavaScript -->
+    <section class="summary-grid" aria-label="Resumo financeiro">
+      <!-- Cartão de saldo: receitas menos despesas -->
+      <article class="summary-card balance-card">
+        <span class="card-label">Saldo atual</span>
+        <strong id="balance" class="summary-value">R$ 0,00</strong>
+        <span class="card-foot">Receitas menos despesas</span>
+      </article>
+
+      <!-- Cartão com o total de receitas cadastradas -->
+      <article class="summary-card">
+        <span class="card-label">Total de receitas</span>
+        <strong id="income-total" class="summary-value positive">
+          R$ 0,00
+        </strong>
+        <span class="card-foot">Dinheiro que entrou</span>
+      </article>
+
+      <!-- Cartão com o total de despesas cadastradas -->
+      <article class="summary-card">
+        <span class="card-label">Total de despesas</span>
+        <strong id="expense-total" class="summary-value negative">
+          R$ 0,00
+        </strong>
+        <span class="card-foot">Dinheiro que saiu</span>
+      </article>
+    </section>
+
+    <!-- Indicadores de comprometimento da renda -->
+    <section class="financial-health">
+      <h2>Comprometimento da renda</h2>
+      <p class="muted">
+        Acompanhe quanto das suas receitas está sendo utilizado em despesas.
+      </p>
+
+      <!-- Percentual das receitas utilizado em despesas -->
+      <div class="income-indicator">
+        <span>Receitas comprometidas</span>
+        <strong id="income-percentage">0%</strong>
+      </div>
+
+      <!-- Barra visual de comprometimento da renda -->
+      <!-- O preenchimento e a cor são controlados pelo JavaScript -->
+      <div class="income-track" aria-hidden="true">
+        <div id="income-bar" class="income-bar"></div>
+      </div>
+
+      <!-- Percentual restante após o pagamento das despesas -->
+      <div class="income-indicator">
+        <span>Percentual de renda restante</span>
+        <strong id="remaining-percentage">0%</strong>
+      </div>
+
+      <!-- Orientação educativa baseada nos resultados financeiros -->
+      <div class="financial-advice">
+        <strong>Orientação financeira</strong>
+        <p id="financial-message" aria-live="polite">
+          Cadastre suas movimentações para acompanhar sua situação financeira.
+        </p>
+      </div>
+    </section>
+
+    <!-- Área de cadastro e visualização das movimentações -->
+    <section class="content-grid">
+      <!-- Painel de cadastro de receitas e despesas -->
+      <article class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NOVA MOVIMENTAÇÃO</p>
+            <h2>Adicionar lançamento</h2>
+          </div>
+        </div>
+
+        <!-- Formulário processado pelo JavaScript -->
+        <form id="transaction-form">
+          <!-- Descrição da movimentação financeira -->
+          <label for="description">Descrição</label>
+          <input
+            id="description"
+            name="description"
+            type="text"
+            maxlength="60"
+            placeholder="Ex.: Compra no mercado"
+            required>
+
+          <div class="form-row">
+            <!-- Valor financeiro com validação de valor mínimo -->
+            <div>
+              <label for="amount">Valor (R$)</label>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                placeholder="0,00"
+                required >
+            </div>
+
+            <!-- Seleção entre receita e despesa -->
+            <div>
+              <label for="type">Tipo</label>
+              <select id="type" name="type">
+                <option value="expense">Despesa</option>
+                <option value="income">Receita</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Categorias disponíveis para classificação dos lançamentos -->
+          <label for="category">Categoria</label>
+          <select id="category" name="category">
+            <option>Alimentação</option>
+            <option>Moradia</option>
+            <option>Transporte</option>
+            <option>Saúde</option>
+            <option>Educação</option>
+            <option>Lazer</option>
+            <option>Contas</option>
+            <option>Salário</option>
+            <option>Vendas</option>
+            <option>Outros</option>
+          </select>
+
+          <!-- Data da movimentação financeira -->
+          <label for="date">Data</label>
+          <input id="date" name="date" type="date" required>
+
+          <!-- Botão responsável pelo envio do formulário -->
+          <button class="button button-primary" type="submit">
+            Adicionar movimentação
+          </button>
+
+          <!-- Mensagens de confirmação e validação do formulário -->
+          <p
+            id="form-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </article>
+
+      <!-- Painel de distribuição das despesas por categoria -->
+      <article class="panel chart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VISÃO GERAL</p>
+            <h2>Despesas por categoria</h2>
+          </div>
+        </div>
+
+        <!-- Gráfico preenchido dinamicamente pelo JavaScript -->
+        <div
+          id="chart"
+          class="chart"
+          aria-label="Gráfico de despesas por categoria">
+          <p class="empty-state">
+            Adicione despesas para visualizar a distribuição por categoria.
+          </p>
+        </div>
+
+        <!-- Legenda, total de despesas e análise da maior categoria -->
+        <div id="chart-legend" class="chart-legend"></div>
+      </article>
+    </section>
+
+    <!-- Histórico das movimentações financeiras -->
+    <section class="panel history-panel">
+      <div class="section-heading history-heading">
+        <div>
+          <p class="eyebrow">ACOMPANHAMENTO</p>
+          <h2>Histórico de movimentações</h2>
+        </div>
+
+        <!-- Área de filtros e exportação dos registros -->
+        <div class="filters">
+          <!-- Filtro por mês, preenchido dinamicamente -->
+          <label class="filter-label" for="filter-month">
+            <span>Mês</span>
+            <select id="filter-month">
+              <option value="all">Todos os meses</option>
+            </select>
+          </label>
+
+          <!-- Filtro por tipo de movimentação -->
+          <label class="filter-label" for="filter-type">
+            <span>Tipo</span>
+            <select id="filter-type">
+              <option value="all">Todas</option>
+              <option value="income">Receitas</option>
+              <option value="expense">Despesas</option>
+            </select>
+          </label>
+
+          <!-- Exportação dos registros filtrados em formato CSV -->
+          <button id="export-csv" type="button">
+            Exportar para CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela responsiva de movimentações -->
+      <div class="table-wrap">
+        <table>
+          <!-- Cabeçalhos das colunas da tabela -->
+          <thead>
+            <tr>
+              <th scope="col">Descrição</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Data</th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="align-right">Valor</th>
+              <th scope="col">
+                <span class="sr-only">Ação</span>
+              </th>
+            </tr>
+          </thead>
+
+          <!-- Registros inseridos dinamicamente pelo JavaScript -->
+          <tbody id="transaction-list">
+            <tr>
+              <td colspan="6" class="empty-state">
+                Nenhuma movimentação cadastrada.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Aviso sobre privacidade e limitações do armazenamento local -->
+      <p class="privacy-note">
+        O EducaFinanças é um protótipo educacional.
+        Seus lançamentos são armazenados localmente neste navegador,
+        sem sincronização entre dispositivos.
+        Utilize dados fictícios para testar a aplicação e evite
+        inserir informações bancárias ou dados pessoais sensíveis.
+      </p>
+    </section>
+
+    <!-- Seção de educação financeira -->
+    <section class="learning-section">
+      <div>
+        <p class="eyebrow">EDUCAÇÃO FINANCEIRA</p>
+        <h2>Pequenos hábitos fazem diferença</h2>
+        <p class="muted">
+          Organizar as finanças começa por conhecer seus hábitos.
+        </p>
+      </div>
+
+      <!-- Cartões com orientações de organização financeira -->
+      <div class="tip-grid">
+        <!-- Dica sobre registro de despesas -->
+        <article class="tip-card">
+          <span>01</span>
+          <h3>Registre seus gastos</h3>
+          <p>
+            Anote suas despesas, inclusive as pequenas.
+            Elas também fazem parte do orçamento.
+          </p>
+        </article>
+
+        <!-- Dica sobre planejamento de compras -->
+        <article class="tip-card">
+          <span>02</span>
+          <h3>Planeje prioridades</h3>
+          <p>
+            Separe necessidades de desejos e pense antes
+            de realizar compras não planejadas.
+          </p>
+        </article>
+
+        <!-- Dica sobre acompanhamento do orçamento -->
+        <article class="tip-card">
+          <span>03</span>
+          <h3>Revise seu orçamento</h3>
+          <p>
+            Consulte seus registros regularmente e identifique
+            oportunidades de melhoria.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com a identificação e finalidade do projeto -->
+  <footer class="footer">
+    <span>EducaFinanças</span>
+    <span>Projeto de educação financeira e inclusão digital.</span>
+  </footer>
+
+  <!-- Importação do JavaScript após o carregamento dos elementos HTML -->
+  <script src="script.js"></script>
+</body>
+</html>
