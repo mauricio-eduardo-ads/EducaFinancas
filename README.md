@@ -62,6 +62,7 @@ digitais de controle financeiro.
 - Armazenamento local no navegador.
 - Dicas de educação financeira.
 - Interface responsiva.
+- Formulário integrado de avaliação e sugestões dos usuários.
 
 ## Tecnologias utilizadas
 | Tecnologia | Finalidade |
@@ -173,34 +174,15 @@ As orientações apresentadas possuem finalidade exclusivamente
 educativa.
 
 ## Histórico de versões
-### Versão 1
-- Desenvolvimento da interface inicial.
-- Cadastro de receitas e despesas.
-- Cálculo do saldo financeiro.
-- Histórico de movimentações.
-- Gráfico de despesas.
-- Armazenamento local.
-- Dicas de educação financeira.
-- Implementação do filtro por mês.
-- Implementação do filtro por tipo.
-- Exportação de movimentações em CSV.
-- Melhorias visuais no gráfico.
-- Percentuais de despesas por categoria.
-- Análise automática da maior categoria de gastos.
-- Cores dinâmicas do saldo.
-- Indicador de comprometimento da renda.
-- Percentual de renda restante.
-- Orientações financeiras automáticas.
-- Melhorias de acessibilidade e responsividade.
-- Revisão e documentação do código-fonte.
 
-## Próximas etapas
-- Validação completa das funcionalidades.
-- Publicação da aplicação na internet.
-- Divulgação do projeto à comunidade.
-- Coleta de avaliações dos participantes.
-- Análise dos feedbacks recebidos.
-- Documentação dos resultados da atividade extensionista.
+### Versão 1.2 — Integração com a comunidade
+- Integração do formulário de avaliação à aplicação.
+- Criação de seção para coleta de feedback dos usuários.
+- Acesso direto à pesquisa pelo site publicado.
+- Adequação da nova seção para dispositivos móveis.
+- Validação da acessibilidade por teclado.
+- Aprovação dos seis testes de integração.
+- Preparação para divulgação da atividade extensionista.
 
 ## Contribuição social
 O projeto busca aproximar a tecnologia das necessidades cotidianas
