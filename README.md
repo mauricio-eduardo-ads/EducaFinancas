@@ -1,5 +1,11 @@
 # EducaFinanças
 
+## Acesse a aplicação
+🌐 [Clique aqui para acessar o EducaFinanças](https://mauricio-eduardo-ads.github.io/EducaFinancas/)
+
+A aplicação é gratuita e pode ser utilizada diretamente pelo navegador, sem necessidade de instalação ou cadastro.
+
+
 ## Sobre o projeto
 O EducaFinanças é uma aplicação web voltada à educação financeira,
 à inclusão digital e ao controle de receitas e despesas pessoais.
